@@ -42,13 +42,14 @@ Dieses Projekt demonstriert fortgeschrittene JPA Relationships und Query Methods
 ### Voraussetzungen
 - Java 21
 - Maven 3.8+
-- MariaDB 10.6+ (läuft auf localhost:3306)
+- Keine Datenbank-Installation nötig - das Projekt läuft mit der eingebauten H2 In-Memory-Datenbank
 
 ### Installation
 
 ```bash
-# Repository klonen oder ZIP entpacken
-cd Tag3-Spring-Boot-Aufbau-JPA-Relationships
+# ZIP von GitHub entpacken - der Ordner heißt dann Tag3-Spring-Boot-Aufbau-JPA-Relationships-main
+# (nach "git clone" heißt er Tag3-Spring-Boot-Aufbau-JPA-Relationships)
+cd Tag3-Spring-Boot-Aufbau-JPA-Relationships-main
 
 # Dependencies installieren
 mvn clean install
@@ -59,15 +60,24 @@ mvn spring-boot:run
 
 Die Anwendung läuft auf `http://localhost:8080`
 
-### MariaDB Konfiguration
+Die Daten liegen nur im Speicher und sind nach einem Neustart wieder weg.
+H2 Console: `http://localhost:8080/h2-console` (JDBC URL `jdbc:h2:mem:person_management`, User `sa`, kein Passwort).
 
-Standardmäßig verbindet sich die Anwendung mit:
+### Optional: MariaDB statt H2
+
+Wenn bei dir eine MariaDB 10.6+ auf localhost:3306 läuft, starte mit dem Profil `mariadb`:
+
+```bash
+mvn spring-boot:run -Dspring-boot.run.profiles=mariadb
+```
+
+Das Profil verbindet sich mit:
 - **Host:** localhost:3306
 - **Database:** person_management (wird automatisch erstellt)
 - **User:** root
 - **Password:** (leer)
 
-**Anpassen?** Editiere `src/main/resources/application.properties`:
+**Anpassen?** Editiere `src/main/resources/application-mariadb.properties`:
 
 ```properties
 spring.datasource.url=jdbc:mariadb://localhost:3306/person_management?createDatabaseIfNotExist=true
